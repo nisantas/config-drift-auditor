@@ -1,0 +1,19 @@
+{
+  "device_name": "core-sw-01",
+  "vlans": {
+    "10": {"name": "MGMT", "subnet": "10.10.10.0/24"},
+    "20": {"name": "IT", "subnet": "10.10.20.0/24"},
+    "30": {"name": "STAFF", "subnet": "10.10.30.0/24"},
+    "40": {"name": "GUEST", "subnet": "10.10.40.0/24"},
+    "99": {"name": "UNTRACKED_LAB", "subnet": "10.10.99.0/24"}
+  },
+  "services": {
+    "ssh": {"enabled": true, "port": 22, "allowed_vlans": [10, 20, 40]},
+    "snmp": {"enabled": true, "port": 161, "community": "public"},
+    "telnet": {"enabled": true, "port": 23}
+  },
+  "firewall_rules": [
+    {"id": "R2", "src_vlan": 20, "dst_vlan": 10, "action": "ALLOW"},
+    {"id": "R3", "src_vlan": 40, "dst_vlan": 10, "action": "ALLOW"}
+  ]
+}
