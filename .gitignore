@@ -11,3 +11,7 @@ venv/
 # Proje özel
 reports/
 *.log
+# Python paketleme
+*.egg-info/
+build/
+dist/
