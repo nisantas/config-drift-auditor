@@ -70,6 +70,8 @@ def compute_diff(
     baseline: dict[str, Any],
     current: dict[str, Any],
 ) -> dict[str, list[dict[str, Any]]]:
+    """Baseline ve mevcut konfigürasyon arasındaki farkı hesaplar."""
+    # Firewall kurallarını ana sözlükten ayır, çünkü onları ID bazlı karşılaştıracağız.
     base_clean = {k: v for k, v in baseline.items() if k != "firewall_rules"}
     curr_clean = {k: v for k, v in current.items() if k != "firewall_rules"}
 

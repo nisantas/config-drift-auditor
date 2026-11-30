@@ -7,89 +7,59 @@ def _evaluate_item(change_type: str, item: dict[str, Any]) -> dict[str, Any]:
     score = 1
     reason = "Standart yapılandırma değişikliği."
 
-    # 1. Telnet açılması kritik risk
+    # 1. Telnet açılması
     if path.endswith(".telnet.enabled") and item.get("new") is True:
-        severity = "CRITICAL"
-        score = 10
-        reason = "Güvensiz Telnet servisi aktif hale getirilmiş."
+        severity, score, reason = "CRITICAL", 10, "Güvensiz Telnet servisi aktif hale getirilmiş."
 
-    # 2. SNMP community zayıf/varsayılan değer (public / private)
+    # 2. SNMP community zayıf/varsayılan değer
     elif path.endswith(".snmp.community"):
         new_val = str(item.get("new", "")).lower()
         if new_val in {"public", "private"}:
-            severity = "CRITICAL"
-            score = 9
-            reason = f"SNMP community değeri varsayılan/riskli ('{item.get('new')}') yapılmış."
+            severity, score, reason = "CRITICAL", 9, f"SNMP community değeri varsayılan/riskli ('{item.get('new')}') yapılmış."
         else:
-            severity = "MEDIUM"
-            score = 4
-            reason = "SNMP community string değeri değiştirilmiş."
+            severity, score, reason = "MEDIUM", 4, "SNMP community string değeri değiştirilmiş."
 
-    # 3. SSH erişim listesine (allowed_vlans) VLAN eklenmesi/değişmesi
+    # 3. SSH erişim listesine (allowed_vlans) VLAN eklenmesi
     elif path.endswith(".ssh.allowed_vlans") and change_type == "changed":
         old_vlans = set(item.get("old") or [])
         new_vlans = set(item.get("new") or [])
         added_vlans = sorted(new_vlans - old_vlans)
         if 40 in added_vlans:
-            severity = "CRITICAL"
-            score = 9
-            reason = "SSH erişim listesine Guest/izole VLAN (40) eklenmiş."
+            severity, score, reason = "CRITICAL", 9, "SSH erişim listesine Guest/izole VLAN (40) eklenmiş."
         elif added_vlans:
-            severity = "HIGH"
-            score = 7
-            reason = f"SSH erişim listesine yeni VLAN'lar eklenmiş: {added_vlans}."
+            severity, score, reason = "HIGH", 7, f"SSH erişim listesine yeni VLAN'lar eklenmiş: {added_vlans}."
         else:
-            severity = "MEDIUM"
-            score = 4
-            reason = "SSH izinli VLAN listesi güncellenmiş."
+            severity, score, reason = "MEDIUM", 4, "SSH izinli VLAN listesi güncellenmiş."
 
     # 4. Firewall kuralları
     elif path.startswith("firewall_rules["):
         if change_type == "removed":
             rule = item.get("value") or {}
             if str(rule.get("action", "")).upper() == "DENY":
-                severity = "CRITICAL"
-                score = 9
-                reason = "Engelleyici (DENY) güvenlik duvarı kuralı kaldırılmış."
+                severity, score, reason = "CRITICAL", 9, "Engelleyici (DENY) güvenlik duvarı kuralı kaldırılmış."
             else:
-                severity = "HIGH"
-                score = 6
-                reason = "Güvenlik duvarı kuralı silinmiş."
+                severity, score, reason = "HIGH", 6, "Güvenlik duvarı kuralı silinmiş."
         elif change_type == "added":
             rule = item.get("value") or {}
             action = str(rule.get("action", "")).upper()
             dst_vlan = rule.get("dst_vlan")
             if action == "ALLOW" and dst_vlan in {10, 50}:
-                severity = "CRITICAL"
-                score = 9
-                reason = f"Kritik hedef VLAN ({dst_vlan}) için ALLOW kuralı eklenmiş."
+                severity, score, reason = "CRITICAL", 9, f"Kritik hedef VLAN ({dst_vlan}) için ALLOW kuralı eklenmiş."
             elif action == "ALLOW":
-                severity = "HIGH"
-                score = 7
-                reason = "Yeni ALLOW güvenlik duvarı kuralı eklenmiş."
+                severity, score, reason = "HIGH", 7, "Yeni ALLOW güvenlik duvarı kuralı eklenmiş."
             else:
-                severity = "MEDIUM"
-                score = 4
-                reason = "Yeni güvenlik duvarı kuralı eklenmiş."
+                severity, score, reason = "MEDIUM", 4, "Yeni güvenlik duvarı kuralı eklenmiş."
         elif change_type == "changed":
-            severity = "HIGH"
-            score = 7
-            reason = "Mevcut güvenlik duvarı kuralı değiştirilmiş."
+            severity, score, reason = "HIGH", 7, "Mevcut güvenlik duvarı kuralı değiştirilmiş."
 
     # 5. VLAN değişiklikleri
     elif path.startswith("vlans."):
         if change_type == "added":
-            severity = "MEDIUM"
-            score = 5
-            reason = "Baseline'da bulunmayan yeni bir VLAN tanımlanmış."
+            severity, score, reason = "MEDIUM", 5, "Baseline'da bulunmayan yeni bir VLAN tanımlanmış."
         elif change_type == "removed":
-            severity = "HIGH"
-            score = 6
-            reason = "Baseline'da tanımlı bir VLAN kaldırılmış."
+            severity, score, reason = "HIGH", 6, "Baseline'da tanımlı bir VLAN kaldırılmış."
         else:
-            severity = "MEDIUM"
-            score = 4
-            reason = "VLAN yapılandırması güncellenmiş."
+            severity, score, reason = "MEDIUM", 4, "VLAN yapılandırması güncellenmiş."
 
     return {
         **item,
@@ -101,6 +71,7 @@ def _evaluate_item(change_type: str, item: dict[str, Any]) -> dict[str, Any]:
 
 
 def apply_policy(diff: dict[str, list[dict[str, Any]]]) -> dict[str, Any]:
+    """Farkları güvenlik politikalarına göre değerlendirir ve raporlar."""
     findings: list[dict[str, Any]] = []
 
     for change_type in ("added", "removed", "changed"):

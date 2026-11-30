@@ -49,21 +49,24 @@ def print_console_report(
     print("=" * 64)
 
 
-def save_json_report(output_path: str | Path, payload: dict[str, Any]) -> Path:
+def save_json_report(output_path: str | Path, payload: dict[str, Any]) -> Path | None:
     path = Path(output_path)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("w", encoding="utf-8") as f:
-        json.dump(payload, f, indent=2, ensure_ascii=False)
-    return path
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open("w", encoding="utf-8") as f:
+            json.dump(payload, f, indent=2, ensure_ascii=False)
+        return path
+    except OSError as exc:
+        print(f"[Hata] JSON raporu kaydedilemedi: {exc}")
+        return None
 
 
 def save_markdown_report(
     output_path: str | Path,
     device_name: str,
     audit_result: dict[str, Any],
-) -> Path:
+) -> Path | None:
     path = Path(output_path)
-    path.parent.mkdir(parents=True, exist_ok=True)
     counts = audit_result["counts"]
     findings = audit_result["findings"]
 
@@ -96,7 +99,11 @@ def save_markdown_report(
                 lines.append(f"- **Value:** `{item.get('value')}`")
             lines.append("")
 
-    with path.open("w", encoding="utf-8") as f:
-        f.write("\n".join(lines).strip() + "\n")
-
-    return path
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open("w", encoding="utf-8") as f:
+            f.write("\n".join(lines).strip() + "\n")
+        return path
+    except OSError as exc:
+        print(f"[Hata] Markdown raporu kaydedilemedi: {exc}")
+        return None

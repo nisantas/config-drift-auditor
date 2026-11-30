@@ -48,7 +48,7 @@ def main() -> int:
     try:
         baseline = load_json_config(args.baseline)
         current = load_json_config(args.current)
-    except (FileNotFoundError, ValueError) as exc:
+    except (FileNotFoundError, ValueError, OSError) as exc:
         print(f"Hata: {exc}", file=sys.stderr)
         return 2
 
@@ -71,11 +71,13 @@ def main() -> int:
                 "audit": audit_result,
             },
         )
-        print(f"JSON rapor kaydedildi: {saved_json}")
+        if saved_json:
+            print(f"JSON rapor kaydedildi: {saved_json}")
 
     if args.md_out:
         saved_md = save_markdown_report(args.md_out, device_name, audit_result)
-        print(f"Markdown rapor kaydedildi: {saved_md}")
+        if saved_md:
+            print(f"Markdown rapor kaydedildi: {saved_md}")
 
     if args.strict and audit_result["findings"]:
         return 1

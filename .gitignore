@@ -1,7 +1,13 @@
+# Python
 __pycache__/
 *.py[cod]
-*.egg-info/
-.pytest_cache/
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+
+# Proje özel
 reports/
-*.out.json
-*.out.md
+*.log
