@@ -1,7 +1,4 @@
-```markdown
 # Config Drift & Baseline Auditor
-
-[![codecov](https://codecov.io/gh/nisantas/config-drift-auditor/branch/main/graph/badge.svg)](https://codecov.io/gh/nisantas/config-drift-auditor)
 
 [English](#english) | [Türkçe](#türkçe)
 
@@ -77,7 +74,6 @@ config-drift-auditor/
 ├── LICENSE
 └── README.md
 ```
-
 ### Development
 
 To run tests locally, install the development dependencies and run `pytest`:
@@ -85,7 +81,6 @@ To run tests locally, install the development dependencies and run `pytest`:
 ```bash
 pip install -e .[dev]
 pytest
-```
 
 ### License
 
@@ -168,4 +163,3 @@ config-drift-auditor/
 
 MIT Lisansı. Detaylar için [LICENSE](LICENSE) dosyasına bakın.
 ```
-
