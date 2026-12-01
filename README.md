@@ -1,5 +1,7 @@
 # Config Drift & Baseline Auditor
 
+[![codecov](https://codecov.io/gh/nisantas/config-drift-auditor/branch/main/graph/badge.svg)](https://codecov.io/gh/nisantas/config-drift-auditor)
+
 [English](#english) | [Türkçe](#türkçe)
 
 ---
