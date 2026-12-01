@@ -1,5 +1,7 @@
-
+markdown
 # Config Drift & Baseline Auditor
+
+[![codecov](https://codecov.io/gh/nisantas/config-drift-auditor/branch/main/graph/badge.svg)](https://codecov.io/gh/nisantas/config-drift-auditor)
 
 [English](#english) | [Türkçe](#türkçe)
 
@@ -21,25 +23,17 @@ A modular Python CLI tool that compares current network and system configuration
 ```bash
 git clone https://github.com/nisantas/config-drift-auditor.git
 cd config-drift-auditor
-```
-
-### Usage
-
+Usage
 Run a baseline audit using the sample configurations:
 
-```bash
+bash
 python main.py
-```
+Export JSON and Markdown reports and use --strict to exit with code 1 on drift:
 
-Export JSON and Markdown reports and use `--strict` to exit with code `1` on drift:
-
-```bash
+bash
 python main.py --baseline examples/baseline.json --current examples/current.json --json-out reports/audit.json --md-out reports/audit.md --strict
-```
-
-### Sample Output
-
-```text
+Sample Output
+text
 ================================================================
 CONFIG DRIFT & BASELINE AUDIT REPORT
 ================================================================
@@ -55,11 +49,8 @@ Severities   : CRITICAL=3 | HIGH=2 | MEDIUM=2 | LOW=0
     Old    : False
     New    : True
 ...
-```
-
-### Project Structure
-
-```text
+Project Structure
+text
 config-drift-auditor/
 ├── auditor/
 │   ├── __init__.py
@@ -74,49 +65,42 @@ config-drift-auditor/
 ├── .gitignore
 ├── LICENSE
 └── README.md
-```
+Development
+To run tests locally, install the development dependencies and run pytest:
 
-### License
+bash
+pip install -e .[dev]
+pytest
+License
+MIT License. See LICENSE for details.
 
-MIT License. See [LICENSE](LICENSE) for details.
+Türkçe
+Mevcut ağ ve sistem yapılandırmalarını onaylı bir temel yapılandırma (baseline) ile karşılaştıran; eklenen, silinen veya değişen ayarları tespit eden, güvenlik ve politika sapmalarını puanlayan ve denetim raporları üreten modüler bir Python CLI aracı.
 
----
+Öne Çıkan Özellikler
+Baseline ve Mevcut Yapılandırma Karşılaştırma: Eklenen, kaldırılan veya değişen yapılandırma alanlarını ve kural ID'sine göre eşleştirilen güvenlik duvarı kural değişikliklerini tespit eder.
 
-## Türkçe
+Güvenlik ve Politika Puanlaması: Telnet'in aktif edilmesi, zayıf SNMP community değerleri (public/private), SSH erişim listesine yetkisiz VLAN eklenmesi veya DENY kurallarının kaldırılması / riskli ALLOW kuralları eklendiğinde uyarı üretir.
 
-Mevcut ağ ve sistem yapılandırmalarını onaylı bir temel yapılandırma (`baseline`) ile karşılaştıran; eklenen, silinen veya değişen ayarları tespit eden, güvenlik ve politika sapmalarını puanlayan ve denetim raporları üreten modüler bir Python CLI aracı.
+Önem Seviyesi ve Risk Özeti: Bulguları CRITICAL, HIGH, MEDIUM ve LOW seviyelerine ayırır; genel uyum durumunu ve toplam risk skorunu hesaplar.
 
-### Öne Çıkan Özellikler
+Esnek Raporlama: Terminale okunaklı bir özet basar ve isteğe bağlı olarak JSON veya Markdown formatında rapor kaydeder.
 
-- **Baseline ve Mevcut Yapılandırma Karşılaştırma:** Eklenen, kaldırılan veya değişen yapılandırma alanlarını ve kural ID'sine göre eşleştirilen güvenlik duvarı kural değişikliklerini tespit eder.
-- **Güvenlik ve Politika Puanlaması:** Telnet'in aktif edilmesi, zayıf SNMP community değerleri (`public`/`private`), SSH erişim listesine yetkisiz VLAN eklenmesi veya `DENY` kurallarının kaldırılması / riskli `ALLOW` kuralları eklendiğinde uyarı üretir.
-- **Önem Seviyesi ve Risk Özeti:** Bulguları `CRITICAL`, `HIGH`, `MEDIUM` ve `LOW` seviyelerine ayırır; genel uyum durumunu ve toplam risk skorunu hesaplar.
-- **Esnek Raporlama:** Terminale okunaklı bir özet basar ve isteğe bağlı olarak JSON veya Markdown formatında rapor kaydeder.
-
-### Kurulum
-
-```bash
+Kurulum
+bash
 git clone https://github.com/nisantas/config-drift-auditor.git
 cd config-drift-auditor
-```
-
-### Kullanım
-
+Kullanım
 Örnek yapılandırmalarla temel denetimi çalıştırmak için:
 
-```bash
+bash
 python main.py
-```
+JSON ve Markdown raporları dışa aktarmak ve sapma tespit edildiğinde çıkış kodunu 1 yapmak için --strict parametresini kullanabilirsin:
 
-JSON ve Markdown raporları dışa aktarmak ve sapma tespit edildiğinde çıkış kodunu `1` yapmak için `--strict` parametresini kullanabilirsin:
-
-```bash
+bash
 python main.py --baseline examples/baseline.json --current examples/current.json --json-out reports/audit.json --md-out reports/audit.md --strict
-```
-
-### Örnek Çıktı
-
-```text
+Örnek Çıktı
+text
 ================================================================
 CONFIG DRIFT & BASELINE AUDIT REPORT
 ================================================================
@@ -132,11 +116,8 @@ Severities   : CRITICAL=3 | HIGH=2 | MEDIUM=2 | LOW=0
     Old    : False
     New    : True
 ...
-```
-
-### Proje Yapısı
-
-```text
+Proje Yapısı
+text
 config-drift-auditor/
 ├── auditor/
 │   ├── __init__.py
@@ -151,10 +132,5 @@ config-drift-auditor/
 ├── .gitignore
 ├── LICENSE
 └── README.md
-```
-
-### Lisans
-
-MIT Lisansı. Detaylar için [LICENSE](LICENSE) dosyasına bakın.
-```
-
+Lisans
+MIT Lisansı. Detaylar için LICENSE dosyasına bakın.
