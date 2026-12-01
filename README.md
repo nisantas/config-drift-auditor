@@ -38,7 +38,12 @@ python main.py
 Export JSON and Markdown reports and use `--strict` to exit with code `1` on drift:
 
 ```bash
-python main.py --baseline examples/baseline.json --current examples/current.json --json-out reports/audit.json --md-out reports/audit.md --strict
+python main.py \
+  --baseline examples/baseline.json \
+  --current examples/current.json \
+  --json-out reports/audit.json \
+  --md-out reports/audit.md \
+  --strict
 ```
 
 ### Sample Output
@@ -124,7 +129,12 @@ python main.py
 JSON ve Markdown raporları dışa aktarmak ve sapma tespit edildiğinde çıkış kodunu `1` yapmak için `--strict` parametresini kullanabilirsin:
 
 ```bash
-python main.py --baseline examples/baseline.json --current examples/current.json --json-out reports/audit.json --md-out reports/audit.md --strict
+python main.py \
+  --baseline examples/baseline.json \
+  --current examples/current.json \
+  --json-out reports/audit.json \
+  --md-out reports/audit.md \
+  --strict
 ```
 
 ### Örnek Çıktı
