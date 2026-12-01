@@ -164,4 +164,3 @@ config-drift-auditor/
 ### Lisans
 
 MIT Lisansı. Detaylar için [LICENSE](LICENSE) dosyasına bakın.
-```
